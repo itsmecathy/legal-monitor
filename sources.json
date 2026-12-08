@@ -1,4 +1,3 @@
-
 [
   {
     "name": "Закупки и тендеры — 44-ФЗ и 223-ФЗ",
@@ -8,15 +7,14 @@
     "enabled": true,
     "procurement_only": true
   },
-  
-{
-  "name": "ГИС ЕИС ЗАКУПКИ — MAX",
-  "kind": "Ведомственные сообщения / MAX",
-  "type": "max",
-  "url": "https://max.ru/gis_eiszakupki",
-  "enabled": true,
-  "procurement_only": true
-},
+  {
+    "name": "ГИС ЕИС ЗАКУПКИ — MAX",
+    "kind": "Ведомственные сообщения / MAX",
+    "type": "max",
+    "url": "https://max.ru/gis_eiszakupki",
+    "enabled": true,
+    "procurement_only": true
+  },
   {
     "name": "Госзаказ",
     "kind": "Отраслевые СМИ / обзоры",
@@ -70,6 +68,62 @@
     "kind": "Электронные торговые площадки",
     "type": "telegram",
     "url": "https://t.me/s/etp_tektorg",
+    "enabled": true,
+    "procurement_only": true
+  },
+  {
+    "name": "ЭТП ЗаказРФ — MAX",
+    "kind": "Электронные торговые площадки",
+    "type": "max",
+    "url": "https://max.ru/id1655391893_gos",
+    "enabled": true,
+    "procurement_only": true
+  },
+  {
+    "name": "РТС-тендер — MAX",
+    "kind": "Электронные торговые площадки",
+    "type": "max",
+    "url": "https://max.ru/rtstender",
+    "enabled": true,
+    "procurement_only": true
+  },
+  {
+    "name": "Росэлторг — MAX",
+    "kind": "Электронные торговые площадки",
+    "type": "max",
+    "url": "https://max.ru/roseltorg",
+    "enabled": true,
+    "procurement_only": true
+  },
+  {
+    "name": "ЭТП ТЭК-Торг — MAX",
+    "kind": "Электронные торговые площадки",
+    "type": "max",
+    "url": "https://max.ru/channel_tektorg",
+    "enabled": true,
+    "procurement_only": true
+  },
+  {
+    "name": "Минфин России — MAX",
+    "kind": "Ведомственные сообщения / MAX",
+    "type": "max",
+    "url": "https://max.ru/minfin",
+    "enabled": true,
+    "procurement_only": true
+  },
+  {
+    "name": "ФАС России — MAX",
+    "kind": "Ведомственные сообщения / MAX",
+    "type": "max",
+    "url": "https://max.ru/fasrussia",
+    "enabled": true,
+    "procurement_only": true
+  },
+  {
+    "name": "КонсультантПлюс — MAX",
+    "kind": "Экспертные ресурсы",
+    "type": "max",
+    "url": "https://max.ru/consultant_plus",
     "enabled": true,
     "procurement_only": true
   }
