@@ -1,4 +1,3 @@
-
 name: Legal monitor
 
 on:
@@ -7,7 +6,8 @@ on:
     - cron: '7,37 * * * *'
   push:
     branches: [main]
-    paths-ignore: ['docs/news.json']
+    paths-ignore:
+      - 'docs/news.json'
 
 concurrency:
   group: legal-monitor
@@ -22,42 +22,61 @@ jobs:
       pages: write
       id-token: write
 
-    outputs:
-      result: ${{ steps.collect.outputs.result }}
-
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - run: pip install -r requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-      - id: collect
-        run: |
-          set +e
-          python collect.py
-          code=$?
-          echo "result=$code" >> "$GITHUB_OUTPUT"
-
-      - name: Save news
+      - name: Collect and save news
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/news.json
 
-          if ! git diff --cached --quiet; then
+          for attempt in 1 2 3; do
+            echo "Attempt $attempt of 3"
+
+            git fetch origin main
+            git reset --hard origin/main
+
+            pip install -r requirements.txt
+            python collect.py
+
+            git add docs/news.json
+
+            if git diff --cached --quiet; then
+              echo "No news changes"
+              exit 0
+            fi
+
             git commit -m 'Update news'
-            git pull --rebase origin main
-            git push origin main
-          fi
 
-      - uses: actions/configure-pages@v5
+            if git push origin HEAD:main; then
+              echo "News saved successfully"
+              exit 0
+            fi
 
-      - uses: actions/upload-pages-artifact@v3
+            echo "Repository changed. Retrying..."
+            sleep 5
+          done
+
+          echo "Failed to save news after 3 attempts"
+          exit 1
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
         with:
           path: docs
 
@@ -74,8 +93,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - id: deployment
+      - name: Deploy website
+        id: deployment
         uses: actions/deploy-pages@v4
-
-      - if: needs.collect.outputs.result != '0'
-        run: exit 1
