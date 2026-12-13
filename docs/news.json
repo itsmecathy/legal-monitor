@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-13T10:34:16.290512+00:00",
+  "updated": "2026-12-13T11:54:34.273663+00:00",
   "sources": [
     {
       "source": "Закупки и тендеры — 44-ФЗ и 223-ФЗ",
       "ok": true,
-      "count": 178
+      "count": 177
     },
     {
       "source": "ГИС ЕИС ЗАКУПКИ — MAX",
@@ -34,7 +34,7 @@
     {
       "source": "Новости госзакупок",
       "ok": true,
-      "count": 137
+      "count": 136
     },
     {
       "source": "Контур тендеров",
@@ -70,24 +70,18 @@
     },
     {
       "source": "Минфин России — MAX",
-      "ok": false,
-      "count": 0,
-      "error": "ValueError",
-      "details": "Нет записей: проверьте источник или селектор"
+      "ok": true,
+      "count": 0
     },
     {
       "source": "ФАС России — MAX",
-      "ok": false,
-      "count": 0,
-      "error": "ValueError",
-      "details": "Нет записей: проверьте источник или селектор"
+      "ok": true,
+      "count": 1
     },
     {
       "source": "КонсультантПлюс — MAX",
-      "ok": false,
-      "count": 0,
-      "error": "ValueError",
-      "details": "Нет записей: проверьте источник или селектор"
+      "ok": true,
+      "count": 1
     }
   ],
   "items": [
